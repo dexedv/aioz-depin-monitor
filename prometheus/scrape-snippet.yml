@@ -1,0 +1,13 @@
+# Add these scrape jobs to your existing prometheus.yml under "scrape_configs:".
+# After saving, reload Prometheus:  curl -X POST http://localhost:9090/-/reload
+
+scrape_configs:
+  - job_name: 'aioz'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['localhost:9654']
+
+  - job_name: 'aioz_price'
+    scrape_interval: 5m
+    static_configs:
+      - targets: ['localhost:9653']

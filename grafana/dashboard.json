@@ -1,0 +1,154 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    { "title": "🏠 Storj Master", "type": "link", "url": "/d/storj-multi-node", "icon": "external link", "tags": [] },
+    { "title": "AIOZ Network Dashboard", "type": "link", "url": "https://aioz.network", "icon": "external link", "targetBlank": true, "tags": [] },
+    { "title": "AIOZ Explorer", "type": "link", "url": "https://explorer.aioz.network", "icon": "external link", "targetBlank": true, "tags": [] }
+  ],
+  "tags": ["aioz"],
+  "title": "AIOZ DePIN Monitor",
+  "uid": "aioz-monitor",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "timepicker": { "refresh_intervals": ["10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"], "time_options": ["15m", "1h", "6h", "12h", "24h", "2d", "7d", "30d"] },
+  "timezone": "browser",
+  "style": "dark",
+  "templating": { "list": [] },
+  "panels": [
+    { "type": "stat", "title": "", "id": 999, "gridPos": { "h": 2, "w": 24, "x": 0, "y": 0 },
+      "description": "Gesamtstatus deiner AIOZ DePIN App. Beide Sub-Nodes (Worker + AI) müssen laufen.",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "min(aioz_worker_up + aioz_ai_node_up)", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": {
+        "color": { "mode": "thresholds" },
+        "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 1 }, { "color": "#00d4aa", "value": 2 }] },
+        "mappings": [{ "type": "value", "options": {
+          "0": { "text": "🔴 AIOZ DePIN OFFLINE", "color": "red" },
+          "1": { "text": "🟡 Teilweise — nur 1 Sub-Node antwortet", "color": "yellow" },
+          "2": { "text": "🟢 AIOZ DePIN läuft — Worker + AI Node aktiv", "color": "#00d4aa" }
+        } }],
+        "unit": "none"
+      } },
+      "options": { "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+
+    { "type": "row", "title": "📊 Status & Aktivität", "id": 1000, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 2 }, "collapsed": false, "panels": [] },
+
+    { "type": "stat", "title": "Worker Node", "id": 1, "gridPos": { "h": 4, "w": 4, "x": 0, "y": 3 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_worker_up", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "#00d4aa", "value": 1 }] }, "mappings": [{ "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "ONLINE", "color": "#00d4aa" } } }] } },
+      "options": { "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+    { "type": "stat", "title": "AI Node", "id": 2, "gridPos": { "h": 4, "w": 4, "x": 4, "y": 3 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_ai_node_up", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "#00d4aa", "value": 1 }] }, "mappings": [{ "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "ONLINE", "color": "#00d4aa" } } }] } },
+      "options": { "colorMode": "background", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+    { "type": "stat", "title": "Storage-Dateien", "id": 3, "gridPos": { "h": 4, "w": 4, "x": 8, "y": 3 },
+      "description": "Anzahl Files, die dein Worker im AIOZ-Netzwerk hält.",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_storage_files", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#5b8cff" }, "unit": "none", "decimals": 0 } },
+      "options": { "colorMode": "value", "graphMode": "area" }
+    },
+    { "type": "stat", "title": "Speicher belegt", "id": 4, "gridPos": { "h": 4, "w": 4, "x": 12, "y": 3 },
+      "description": "Gesamtgröße deines AIOZ-Caches auf der Disk.",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_storage_size_bytes", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#a259ff" }, "unit": "bytes", "decimals": 2 } },
+      "options": { "colorMode": "value", "graphMode": "area" }
+    },
+    { "type": "stat", "title": "Upstream live", "id": 5, "gridPos": { "h": 4, "w": 4, "x": 16, "y": 3 },
+      "description": "Aktueller Upload-Speed beim Delivery an Endkunden.",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_delivery_upstream_speed_bps", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#00d4aa" }, "unit": "Bps", "decimals": 2 } },
+      "options": { "colorMode": "background", "graphMode": "area" }
+    },
+    { "type": "stat", "title": "Transcoding", "id": 6, "gridPos": { "h": 4, "w": 4, "x": 20, "y": 3 },
+      "description": "Transcoding-Status. Standby = nichts zu tun, Running = Video-Encoding aktiv.",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_transcoding_running", "refId": "A", "instant": true }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "text", "value": null }, { "color": "#f7c948", "value": 1 }] }, "mappings": [{ "type": "value", "options": { "0": { "text": "Standby" }, "1": { "text": "RUNNING" } } }] } },
+      "options": { "colorMode": "value", "graphMode": "none", "textMode": "value", "justifyMode": "center" }
+    },
+
+    { "type": "row", "title": "💰 AIOZ-Token-Preis", "id": 1001, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 7 }, "collapsed": false, "panels": [] },
+
+    { "type": "stat", "title": "USD", "id": 10, "gridPos": { "h": 5, "w": 6, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_token_price_usd", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#f7c948" }, "unit": "currencyUSD", "decimals": 4 } },
+      "options": { "colorMode": "background", "graphMode": "area", "textMode": "value" }
+    },
+    { "type": "stat", "title": "EUR", "id": 11, "gridPos": { "h": 5, "w": 6, "x": 6, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_token_price_eur", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#f7c948" }, "unit": "currencyEUR", "decimals": 4 } },
+      "options": { "colorMode": "background", "graphMode": "area", "textMode": "value" }
+    },
+    { "type": "stat", "title": "24h-Change (USD)", "id": 12, "gridPos": { "h": 5, "w": 6, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_token_price_24h_change_percent{currency=\"usd\"}", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "#00d4aa", "value": 0 }] }, "unit": "percent", "decimals": 2 } },
+      "options": { "colorMode": "background", "graphMode": "area", "textMode": "value" }
+    },
+    { "type": "stat", "title": "Wert deines Speichers", "id": 13, "gridPos": { "h": 5, "w": 6, "x": 18, "y": 8 },
+      "description": "Storage-GB × (geschätzter AIOZ-Reward pro GB). Hinweis: tatsächliche Earnings stehen nur in der AIOZ-App.",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_storage_size_bytes / 1024 / 1024 / 1024", "refId": "A" }],
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "#a259ff" }, "unit": "decgbytes", "decimals": 3 } },
+      "options": { "colorMode": "value", "graphMode": "area" }
+    },
+
+    { "type": "row", "title": "📈 Verläufe", "id": 1002, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 13 }, "collapsed": false, "panels": [] },
+
+    { "type": "timeseries", "title": "Storage-Verlauf", "id": 20, "gridPos": { "h": 7, "w": 12, "x": 0, "y": 14 },
+      "description": "Wie wächst dein lokaler AIOZ-Cache über Zeit (Dateien-Anzahl + Bytes).",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [
+        { "expr": "aioz_storage_size_bytes", "refId": "A", "legendFormat": "Bytes" },
+        { "expr": "aioz_storage_files * 100000000", "refId": "B", "legendFormat": "Files × 100 MB (skaliert)", "hide": true }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes", "color": { "mode": "fixed", "fixedColor": "#5b8cff" }, "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 25, "gradientMode": "opacity", "lineInterpolation": "smooth", "showPoints": "never" } } },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max", "mean"] }, "tooltip": { "mode": "multi" } }
+    },
+    { "type": "timeseries", "title": "Delivery-Speed", "id": 21, "gridPos": { "h": 7, "w": 12, "x": 12, "y": 14 },
+      "description": "Aktueller Upload-Speed deines Worker-Nodes. Spikes = du lieferst gerade Content aus.",
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [{ "expr": "aioz_delivery_upstream_speed_bps", "refId": "A", "legendFormat": "upstream" }],
+      "fieldConfig": { "defaults": { "unit": "Bps", "color": { "mode": "fixed", "fixedColor": "#00d4aa" }, "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 25, "gradientMode": "opacity", "lineInterpolation": "smooth", "showPoints": "never" } } },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max", "mean"] }, "tooltip": { "mode": "multi" } }
+    },
+    { "type": "timeseries", "title": "AIOZ-Token-Preis (USD & EUR)", "id": 22, "gridPos": { "h": 7, "w": 12, "x": 0, "y": 21 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [
+        { "expr": "aioz_token_price_usd", "refId": "A", "legendFormat": "USD" },
+        { "expr": "aioz_token_price_eur", "refId": "B", "legendFormat": "EUR" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 4, "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 20, "gradientMode": "opacity", "lineInterpolation": "smooth", "showPoints": "never" } },
+        "overrides": [{ "matcher": { "id": "byName", "options": "EUR" }, "properties": [{ "id": "unit", "value": "currencyEUR" }] }] },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max", "mean"] }, "tooltip": { "mode": "multi" } }
+    },
+    { "type": "timeseries", "title": "Node-Uptime (Worker + AI)", "id": 23, "gridPos": { "h": 7, "w": 12, "x": 12, "y": 21 },
+      "datasource": { "type": "prometheus", "uid": "bfltclibp84xsf" },
+      "targets": [
+        { "expr": "aioz_worker_up", "refId": "A", "legendFormat": "Worker" },
+        { "expr": "aioz_ai_node_up", "refId": "B", "legendFormat": "AI" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "none", "min": 0, "max": 1, "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "lineWidth": 2, "fillOpacity": 30, "gradientMode": "opacity", "lineInterpolation": "stepAfter", "showPoints": "never" } },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Worker" }, "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#5b8cff" } }] },
+          { "matcher": { "id": "byName", "options": "AI" }, "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#a259ff" } }] }
+        ] },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean"] }, "tooltip": { "mode": "multi" } }
+    }
+  ]
+}
